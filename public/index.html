@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ITSM Incident Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-shape shape-a"></div>
+  <div class="bg-shape shape-b"></div>
+
+  <main class="container">
+    <section class="report-header">
+      <div>
+        <h1>Logistics Planning Incident Live Dashboard</h1>
+        <p class="meta" id="dataAvailableText">Data Available upto : dd-mm-yyyy</p>
+        <p class="meta" id="metaText">No incident repository loaded yet. Upload Incident_ALL.xlsx to begin.</p>
+      </div>
+      <form id="uploadForm" class="upload-form">
+        <label for="incidentFile" class="upload-btn">Upload Incident File</label>
+        <input id="incidentFile" name="incidentFile" type="file" accept=".xlsx,.xls,.csv">
+        <button type="submit" class="submit-btn">Sync Repository</button>
+      </form>
+    </section>
+
+    <section class="filters">
+      <div class="filter-grid">
+        <div class="filter-control">
+          <span>Service</span>
+          <div class="multi-dropdown" id="serviceFilterDropdown">
+            <button type="button" class="multi-dropdown-toggle" id="serviceFilterSummary">All Services</button>
+            <div class="multi-dropdown-menu" id="serviceFilterMenu"></div>
+          </div>
+        </div>
+        <div class="filter-control">
+          <span>Assignee</span>
+          <div class="multi-dropdown" id="assigneeFilterDropdown">
+            <button type="button" class="multi-dropdown-toggle" id="assigneeFilterSummary">All Assignees</button>
+            <div class="multi-dropdown-menu" id="assigneeFilterMenu"></div>
+          </div>
+        </div>
+        <div class="filter-control">
+          <span>Priority</span>
+          <div class="multi-dropdown" id="priorityFilterDropdown">
+            <button type="button" class="multi-dropdown-toggle" id="priorityFilterSummary">All Priorities</button>
+            <div class="multi-dropdown-menu" id="priorityFilterMenu"></div>
+          </div>
+        </div>
+        <div class="filter-control">
+          <span>State</span>
+          <div class="multi-dropdown" id="stateFilterDropdown">
+            <button type="button" class="multi-dropdown-toggle" id="stateFilterSummary">All States</button>
+            <div class="multi-dropdown-menu" id="stateFilterMenu"></div>
+          </div>
+        </div>
+        <div class="filter-control">
+          <span>Channel</span>
+          <div class="multi-dropdown" id="channelFilterDropdown">
+            <button type="button" class="multi-dropdown-toggle" id="channelFilterSummary">All Channels</button>
+            <div class="multi-dropdown-menu" id="channelFilterMenu"></div>
+          </div>
+        </div>
+        <div class="filter-control">
+          <span>Period</span>
+          <div class="date-range">
+            <label class="date-field">From
+              <input id="createdFromFilter" type="date">
+            </label>
+            <label class="date-field">To
+              <input id="createdToFilter" type="date">
+            </label>
+          </div>
+        </div>
+        <button id="resetFilters" type="button" class="ghost-btn">Reset Filters</button>
+      </div>
+    </section>
+
+    <section class="meta-grid" id="kpiGrid">
+      <article class="kpi-card clickable" id="totalIncidentsCard"><p class="label">Total Incidents</p><p class="value" id="totalIncidents">0</p></article>
+      <article class="kpi-card success clickable" id="closedIncidentsCard"><p class="label">Closed</p><p class="value" id="closedIncidents">0</p></article>
+      <article class="kpi-card warning clickable" id="resolvedIncidentsCard"><p class="label">Resolved</p><p class="value" id="resolvedIncidents">0</p></article>
+      <article class="kpi-card danger clickable" id="canceledIncidentsCard"><p class="label">Canceled</p><p class="value" id="canceledIncidents">0</p></article>
+      <article class="kpi-card clickable" id="openIncidentsCard"><p class="label">Open</p><p class="value" id="openIncidents">0</p></article>
+      <article class="kpi-card"><p class="label">SLA Met</p><p class="value" id="slaRate">0</p></article>
+    </section>
+
+    <section class="section">
+      <h2>Incidents by Service Offering</h2>
+      <div class="table-wrap"><table><thead><tr><th>#</th><th>Service</th><th>Count</th><th>%</th><th>Distribution</th></tr></thead><tbody id="serviceTable"></tbody></table></div>
+    </section>
+
+    <section class="two-col">
+      <article class="section">
+        <h2>Incidents by Assignee</h2>
+        <div class="table-wrap"><table><thead><tr><th>#</th><th>Assignee</th><th>Count</th><th>%</th></tr></thead><tbody id="assigneeTable"></tbody></table></div>
+      </article>
+      <article class="section">
+        <h2>Incidents by Channel</h2>
+        <div class="channel-area">
+          <div class="donut-wrap">
+            <canvas id="channelDonut" width="180" height="180"></canvas>
+            <div id="channelTooltip" class="chart-tooltip"></div>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>#</th><th>Channel</th><th>Count</th><th>%</th></tr></thead><tbody id="channelTable"></tbody></table></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="two-col">
+      <article class="section">
+        <h2>Incidents by Category</h2>
+        <div class="table-wrap"><table><thead><tr><th>#</th><th>Category</th><th>Count</th><th>%</th></tr></thead><tbody id="categoryTable"></tbody></table></div>
+      </article>
+      <article class="section">
+        <h2>Priority Breakdown</h2>
+        <div class="table-wrap"><table><thead><tr><th>Priority</th><th>Count</th><th>%</th></tr></thead><tbody id="priorityTable"></tbody></table></div>
+      </article>
+    </section>
+
+    <section class="two-col">
+      <article class="section">
+        <h2>Incidents by State</h2>
+        <div class="table-wrap"><table><thead><tr><th>State</th><th>Count</th><th>%</th></tr></thead><tbody id="stateTable"></tbody></table></div>
+      </article>
+      <article class="section">
+        <h2>Weekly Trend (Reported Date CW)</h2>
+        <div class="table-wrap"><table><thead><tr><th>Year</th><th>Week</th><th>Week Date</th><th>Count</th><th>%</th></tr></thead><tbody id="weekTable"></tbody></table></div>
+      </article>
+    </section>
+
+    <section class="section" id="allIncidentDescriptionsSection">
+      <h2 id="descriptionHeading">Top Frequent Short Descriptions</h2>
+      <div class="table-wrap"><table><thead><tr><th>#</th><th>Description</th><th>Count</th><th>%</th></tr></thead><tbody id="descriptionTable"></tbody></table></div>
+    </section>
+
+    <p class="status" id="statusText"></p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

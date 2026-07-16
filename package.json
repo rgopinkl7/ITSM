@@ -1,0 +1,22 @@
+{
+  "name": "itsm-incident-dashboard",
+  "version": "1.0.0",
+  "description": "Live incident dashboard with Excel upload and repository sync",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "dashboard",
+    "incident",
+    "excel",
+    "itsm"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^2.0.2",
+    "xlsx": "^0.18.5"
+  }
+}
